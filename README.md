@@ -47,3 +47,17 @@ bun run build
 ## Vercel
 
 El repositorio incluye `vercel.json` para Vite. El frontend usa únicamente la URL y la **publishable key** de Supabase; no hay `service_role` ni secretos privados en el cliente.
+
+## Piloto del Radar: prospecto → cliente
+
+En LINK ID, abre **Comercios → Probar flujo**. El piloto usa una ficha
+ficticia y conserva su ID al pasar de Prospecto a Propuesta y Cliente.
+Pide responsable, próxima acción, fecha y producto. El traspaso pide una
+referencia de convenio, quién lo aprobó y las capacidades contratadas.
+OPERA puede simular la habilitación, por separado, solo de lo contratado.
+
+El ensayo no modifica Supabase, no importa prospectos y no publica
+cupones. El estado se reinicia al salir. El Radar de datos reales sigue
+usando su acceso y comportamiento actuales.
+
+Prueba de reglas: `node --test tests/merchant-pilot.test.ts` (Node 22.18+).
